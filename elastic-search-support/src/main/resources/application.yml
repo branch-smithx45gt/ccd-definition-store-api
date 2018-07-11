@@ -5,7 +5,7 @@ elasticsearch:
   enabled: true
   indexShards: 2
   indexShardsReplicas: 3
-  failImportIfError: true
+  failImportIfError: false
   dynamic: strict
   elasticMappings:
     disabled: '{"enabled": false}'
