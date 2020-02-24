@@ -46,7 +46,7 @@ public class GenericLayoutEntityDisplayContextParameterValidatorImplTest {
     @ParameterizedTest
     @ArgumentsSource(EntityArgumentsProvider.class)
     void shouldValidateEntityWithNoDisplayContextParameter(GenericLayoutEntity entity) {
-        entity.setCaseField(caseFieldEntity(fieldTypeEntity(FieldTypeUtils.BASE_TEXT)));
+        entity.setCaseField(caseFieldEntity());
 
         final ValidationResult result = validator.validate(entity);
 
@@ -96,7 +96,7 @@ public class GenericLayoutEntityDisplayContextParameterValidatorImplTest {
 
     @ParameterizedTest
     @ArgumentsSource(EntityArgumentsProvider.class)
-    void shouldFailValidationForInvalidDateTimeFormat(GenericLayoutEntity entity) throws Exception {
+    void shouldFailValidationForInvalidDateTimeFormat(GenericLayoutEntity entity, String tab) throws Exception {
         entity.setDisplayContextParameter("#DATETIMEENTRY(0123456789)");
         entity.setCaseField(caseFieldEntity());
         doThrow(InvalidDateTimeFormatException.class).when(displayContextParameterValidator).validate(Mockito.any());
@@ -106,13 +106,14 @@ public class GenericLayoutEntityDisplayContextParameterValidatorImplTest {
         assertAll(
             () -> assertThat(result.isValid(), is(false)),
             () -> assertThat(result.getValidationErrors().size(), is(1)),
-            () -> assertThat(result.getValidationErrors().get(0).getDefaultMessage(), is("Display context parameter '#DATETIMEENTRY(0123456789)' has been incorrectly configured or is invalid for field 'CASE_FIELD'"))
+            () -> assertThat(result.getValidationErrors().get(0).getDefaultMessage(),
+                is("Display context parameter '#DATETIMEENTRY(0123456789)' has been incorrectly configured or is invalid for field 'CASE_FIELD' on tab '"  + tab + "'"))
         );
     }
 
     @ParameterizedTest
     @ArgumentsSource(EntityArgumentsProvider.class)
-    void shouldFailValidationForInvalidDisplayContextParameterType(GenericLayoutEntity entity) {
+    void shouldFailValidationForInvalidDisplayContextParameterType(GenericLayoutEntity entity, String tab) {
         entity.setDisplayContextParameter("#INVALIDPARAMETER(hhmmss)");
         entity.setCaseField(caseFieldEntity());
 
@@ -121,13 +122,14 @@ public class GenericLayoutEntityDisplayContextParameterValidatorImplTest {
         assertAll(
             () -> assertThat(result.isValid(), is(false)),
             () -> assertThat(result.getValidationErrors().size(), is(1)),
-            () -> assertThat(result.getValidationErrors().get(0).getDefaultMessage(), is("Unsupported display context parameter type '#INVALIDPARAMETER(hhmmss)' for field 'CASE_FIELD'"))
+            () -> assertThat(result.getValidationErrors().get(0).getDefaultMessage(),
+                is("Display context parameter '#INVALIDPARAMETER(hhmmss)' has been incorrectly configured or is invalid for field 'CASE_FIELD' on tab '" + tab + "'"))
         );
     }
 
     @ParameterizedTest
     @ArgumentsSource(EntityArgumentsProvider.class)
-    void shouldFailValidationForNotAllowedDisplayContextParameterType(GenericLayoutEntity entity) {
+    void shouldFailValidationForNotAllowedDisplayContextParameterType(GenericLayoutEntity entity, String tab) {
         entity.setDisplayContextParameter("#TABLE(FieldId)");
         entity.setCaseField(caseFieldEntity());
 
@@ -136,13 +138,14 @@ public class GenericLayoutEntityDisplayContextParameterValidatorImplTest {
         assertAll(
             () -> assertThat(result.isValid(), is(false)),
             () -> assertThat(result.getValidationErrors().size(), is(1)),
-            () -> assertThat(result.getValidationErrors().get(0).getDefaultMessage(), is("Unsupported display context parameter type '#TABLE(FieldId)' for field 'CASE_FIELD'"))
+            () -> assertThat(result.getValidationErrors().get(0).getDefaultMessage(),
+                is("Unsupported display context parameter type '#TABLE(FieldId)' for field 'CASE_FIELD' on tab '"  + tab + "'"))
         );
     }
 
     @ParameterizedTest
     @ArgumentsSource(EntityArgumentsProvider.class)
-    void shouldFailValidationForNotAllowedFieldType(GenericLayoutEntity entity) {
+    void shouldFailValidationForNotAllowedFieldType(GenericLayoutEntity entity, String tab) {
         entity.setDisplayContextParameter("#DATETIMEDISPLAY(hhmmss)");
         entity.setCaseField(caseFieldEntity(fieldTypeEntity(FieldTypeUtils.BASE_TEXT)));
 
@@ -151,7 +154,8 @@ public class GenericLayoutEntityDisplayContextParameterValidatorImplTest {
         assertAll(
             () -> assertThat(result.isValid(), is(false)),
             () -> assertThat(result.getValidationErrors().size(), is(1)),
-            () -> assertThat(result.getValidationErrors().get(0).getDefaultMessage(), is("Display context parameter '#DATETIMEDISPLAY(hhmmss)' is unsupported for field type 'Text' of field 'CASE_FIELD'"))
+            () -> assertThat(result.getValidationErrors().get(0).getDefaultMessage(),
+                is("Display context parameter '#DATETIMEDISPLAY(hhmmss)' is unsupported for field type 'Text' of field 'CASE_FIELD' on tab '" + tab + "'"))
         );
     }
 
@@ -159,10 +163,10 @@ public class GenericLayoutEntityDisplayContextParameterValidatorImplTest {
         @Override
         public Stream<Arguments> provideArguments(ExtensionContext context) {
             return Stream.of(
-                Arguments.of(new SearchInputCaseFieldEntity()),
-                Arguments.of(new SearchResultCaseFieldEntity()),
-                Arguments.of(new WorkBasketInputCaseFieldEntity()),
-                Arguments.of(new WorkBasketCaseFieldEntity())
+                Arguments.of(new SearchInputCaseFieldEntity(), "SearchInputFields"),
+                Arguments.of(new SearchResultCaseFieldEntity(), "SearchResultFields"),
+                Arguments.of(new WorkBasketInputCaseFieldEntity(), "WorkBasketInputFields"),
+                Arguments.of(new WorkBasketCaseFieldEntity(), "WorkBasketResultFields")
             );
         }
     }
