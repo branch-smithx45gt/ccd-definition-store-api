@@ -16,13 +16,13 @@ public class AccessTypeRolesJurisdictionResultsTest {
 
     private AccessTypeRolesJurisdictionResults jurisdictionResults;
 
-    private List<AccessTypeRolesJurisdictionResult> accessTypeRolesJurisdictions;
-    private  AccessTypeRolesJurisdictionResult accessTypeRolesJurisdictionResult =
-        new AccessTypeRolesJurisdictionResult();
-    private List<AccessTypeRolesResult> accessTypeRolesResults = new ArrayList<>();
-    private AccessTypeRolesResult  accessTypeRolesResult = new AccessTypeRolesResult();
-    private List<AccessTypeRolesRoleResult> accessTypeRolesRoleResults = new ArrayList<>();
-    private AccessTypeRolesRoleResult accessTypeRolesRoleResult = new AccessTypeRolesRoleResult();
+    private List<AccessTypeJurisdictionResult> accessTypeJurisdictions;
+    private  AccessTypeJurisdictionResult accessTypeJurisdictionResult =
+        new AccessTypeJurisdictionResult();
+    private List<AccessTypeResult> accessTypeResults = new ArrayList<>();
+    private AccessTypeResult  accessTypeResult = new AccessTypeResult();
+    private List<AccessTypeRoleResult> accessTypeRoleResults = new ArrayList<>();
+    private AccessTypeRoleResult accessTypeRoleResult = new AccessTypeRoleResult();
 
     @Test
     public void shouldGetAccessTypeRolesJurisdictionResults() {
@@ -30,35 +30,33 @@ public class AccessTypeRolesJurisdictionResultsTest {
         OrganisationProfileIds organisationProfileIds = new OrganisationProfileIds();
 
         jurisdictionResults = Mockito.spy(new AccessTypeRolesJurisdictionResults());
-        accessTypeRolesJurisdictions = Mockito.spy(new ArrayList<>());
+        accessTypeJurisdictions = Mockito.spy(new ArrayList<>());
         organisationProfileIds.setOrganisationProfileIds(orgProfileIds);
 
         // for each jurisdiction build access type Roles
-        accessTypeRolesResult.setOrganisationProfileId("SOLICITOR_ORG");
-        accessTypeRolesResult.setAccessTypeId("AccessTypeId");
-        accessTypeRolesResult.setAccessMandatory(Boolean.TRUE);
-        accessTypeRolesResult.setAccessDefault(Boolean.TRUE);
-        accessTypeRolesResult.setDisplay(Boolean.TRUE);
-        accessTypeRolesResult.setDisplayOrder(10);
-        accessTypeRolesResult.setDescription("DESCRIPTION");
-        accessTypeRolesResult.setHint("Hint");
+        accessTypeResult.setOrganisationProfileId("SOLICITOR_ORG");
+        accessTypeResult.setAccessTypeId("AccessTypeId");
+        accessTypeResult.setAccessMandatory(Boolean.TRUE);
+        accessTypeResult.setAccessDefault(Boolean.TRUE);
+        accessTypeResult.setDisplay(Boolean.TRUE);
+        accessTypeResult.setDisplayOrder(10);
+        accessTypeResult.setDescription("DESCRIPTION");
+        accessTypeResult.setHint("Hint");
 
-        accessTypeRolesResults.add(accessTypeRolesResult);
-        accessTypeRolesJurisdictionResult.setAccessTypeRoles(accessTypeRolesResults);
+        accessTypeResults.add(accessTypeResult);
+        accessTypeJurisdictionResult.setAccessTypes(accessTypeResults);
 
-        accessTypeRolesRoleResult.setGroupRoleName("NAME");
-        accessTypeRolesRoleResult.setCaseTypeId("CaseTypeID");
-        accessTypeRolesRoleResult.setOrganisationalRoleName("ORGROLENAME");
-        accessTypeRolesRoleResult.setCaseGroupIdTemplate("CIVIL:all:CIVIL:AS1:$ORGID$");
+        accessTypeRoleResult.setGroupRoleName("NAME");
+        accessTypeRoleResult.setCaseTypeId("CaseTypeID");
+        accessTypeRoleResult.setOrganisationalRoleName("ORGROLENAME");
+        accessTypeRoleResult.setCaseGroupIdTemplate("CIVIL:all:CIVIL:AS1:$ORGID$");
 
-        accessTypeRolesRoleResults.add(accessTypeRolesRoleResult);
+        accessTypeRoleResults.add(accessTypeRoleResult);
+        accessTypeResult.setRoles(accessTypeRoleResults);
 
-        accessTypeRolesResult.setRoles(accessTypeRolesRoleResults);
-
-        accessTypeRolesResults.add(accessTypeRolesResult);
-        accessTypeRolesJurisdictionResult.setAccessTypeRoles(accessTypeRolesResults);
-        accessTypeRolesJurisdictions.add(accessTypeRolesJurisdictionResult);
-        jurisdictionResults.setJurisdictions(accessTypeRolesJurisdictions);
+        accessTypeJurisdictionResult.setAccessTypes(accessTypeResults);
+        accessTypeJurisdictions.add(accessTypeJurisdictionResult);
+        jurisdictionResults.setJurisdictions(accessTypeJurisdictions);
 
         jurisdictionResults.getJurisdictions();
         verify(jurisdictionResults).getJurisdictions();
